@@ -123,3 +123,4 @@ app.use((err, req, res, next) => { console.error(err); res.status(500).send('Som
 db.query(`CREATE TABLE IF NOT EXISTS users(email text PRIMARY KEY, hash text NOT NULL);
 CREATE TABLE IF NOT EXISTS products(id serial PRIMARY KEY, name text NOT NULL, about text, cents int NOT NULL, image text, active boolean DEFAULT true)`)
   .then(() => app.listen(PORT, () => console.log('Violeta running on ' + PORT)));
+app.use((err, req, res, next) => { console.error(err); res.status(500).type('text').send('Problem: ' + err.message); });
