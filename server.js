@@ -118,7 +118,7 @@ app.post('/admin/add', owner, wrap(async (req, res) => {
 app.post('/admin/remove/:id', owner, wrap(async (req, res) => {
   await db.query('UPDATE products SET active=false WHERE id=$1', [parseInt(req.params.id, 10) || 0]); res.redirect('/admin');
 }));
-app.use((err, req, res, next) => { console.error(err); res.status(500).send('Something went wrong. Go back and try again.'); });
+
 
 db.query(`CREATE TABLE IF NOT EXISTS users(email text PRIMARY KEY, hash text NOT NULL);
 CREATE TABLE IF NOT EXISTS products(id serial PRIMARY KEY, name text NOT NULL, about text, cents int NOT NULL, image text, active boolean DEFAULT true)`)
