@@ -19,7 +19,6 @@ const db = new Pool({ connectionString: DATABASE_URL });
 const app = express();
 app.set('trust proxy', 1);
 app.use(express.static('public'), express.urlencoded({ extended: false }));
-app.use(require('./sidebar')(db));
 app.use(session({ keys: [SESSION_SECRET], sameSite: 'lax', httpOnly: true, secure: BASE_URL.startsWith('https'), maxAge: 7 * 864e5 }));
 
 const h = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
