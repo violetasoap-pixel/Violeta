@@ -23,7 +23,7 @@ app.use(session({ keys: [SESSION_SECRET], sameSite: 'lax', httpOnly: true, secur
 const h = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const money = c => '$' + (c / 100).toFixed(2);
 const wrap = fn => (req, res, next) => fn(req, res).catch(next);
-const page = (req, res, body) => res.send(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Violeta soaps</title><link rel="stylesheet" href="/style.css">
+const page = (req, res, body) => res.send(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Violeta soaps</title><link rel="stylesheet" href="/style.css"><link rel="icon" type="image/png" href="/favicon.png">
 <header><a class="brand" href="/">VIOLETA</a><a href="/cart">Cart (${Object.values(req.session.cart || {}).reduce((a, b) => a + b, 0)})</a>
 ${req.session.user ? '<a href="/logout">Log out</a>' : '<a href="/login">Log in</a>'}<a href="/admin">Owner</a></header><main>${body}</main>`);
 
@@ -59,7 +59,7 @@ app.post('/checkout', wrap(async (req, res) => {
   const total = (items.reduce((t, p) => t + p.cents * p.qty, 0) / 100).toFixed(2);
   const order = await paypal('/v2/checkout/orders', {
     intent: 'CAPTURE',
-    purchase_units: [{ description: items.map(p => p.qty + ' x ' + p.name).join(', ').slice(0, 127), amount: { currency_code: 'USD', value: total } }],
+    purchase_units: [{ description: items.map(p => p.qty + ' x ' + p.name).join(', ').slice(0, 127), amount: { currency_code: 'CAD', value: total } }],
     payment_source: { paypal: { experience_context: { brand_name: 'Violeta', landing_page: 'GUEST_CHECKOUT', user_action: 'PAY_NOW',
       return_url: BASE_URL + '/thanks', cancel_url: BASE_URL + '/cart' } } }
   });
