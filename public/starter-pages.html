@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Violeta soaps: contact and policies</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600&display=swap');
+
+:root {
+  --paper: #f7f4fb;
+  --white: #ffffff;
+  --ink: #2d1b46;
+  --violet: #6b3fa0;
+  --lilac: #dccbf0;
+  --leaf: #3f6b4a;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.05rem/1.6 Figtree, system-ui, sans-serif; }
+h1, h2, .brand { font-family: 'Young Serif', Georgia, serif; font-weight: 400; line-height: 1.2; }
+h1 { font-size: clamp(1.8rem, 5vw, 3rem); }
+h2 { font-size: 1.35rem; margin: .8rem 0 .2rem; }
+a { color: var(--violet); }
+
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; padding: 1rem max(1.2rem, calc((100% - 1080px) / 2)); background: var(--ink); }
+header a { color: var(--white); text-decoration: none; }
+header a:hover { text-decoration: underline; }
+header .brand { margin-right: auto; font-size: 1.5rem; }
+
+main { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.2rem 4rem; }
+
+.hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2rem; padding: 2.5rem 1.5rem; margin-bottom: 2.5rem; background: var(--lilac); border-radius: 48% 52% 46% 54% / 14% 16% 14% 16%; }
+.hero img { width: min(220px, 60%); height: auto; }
+.hero h1 { max-width: 14ch; margin: 0; text-align: center; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem; }
+.item { display: flex; flex-direction: column; padding: 1rem 1rem 1.4rem; background: var(--white); border-radius: 36px; text-align: center; }
+.item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 28px; }
+.item p { margin: .3rem 0; }
+.item form { margin-top: auto; padding-top: .8rem; }
+.item p:last-of-type { color: var(--leaf); font-weight: 600; font-size: 1.2rem; }
+
+button { padding: .7rem 1.6rem; border: 0; border-radius: 999px; background: var(--violet); color: var(--white); font: 600 1rem Figtree, system-ui, sans-serif; cursor: pointer; }
+button:hover { background: var(--ink); }
+:focus-visible { outline: 3px solid var(--leaf); outline-offset: 3px; }
+
+main > form:not(.stack) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; padding: 1rem 0; border-bottom: 1px solid var(--lilac); }
+main > form[action="/checkout"] { justify-content: flex-start; border: 0; }
+main > form:not(.stack) button { padding: .5rem 1.2rem; }
+
+.stack { display: grid; gap: .9rem; max-width: 420px; margin-bottom: 2rem; }
+input, textarea { width: 100%; padding: .8rem 1rem; border: 1px solid var(--violet); border-radius: 14px; background: var(--white); color: var(--ink); font: inherit; }
+textarea { min-height: 7rem; }
+
+/* Fondo violeta líquido con burbujas de jabón */
+html { background: #3b1d63; }
+body { background: transparent; color: #fbf8ff; min-height: 100vh; }
+a { color: #e6d4ff; }
+body::before, body::after { content: ""; position: fixed; z-index: -1; pointer-events: none; }
+body::before { inset: -25%; filter: blur(50px);
+  background: radial-gradient(closest-side at 25% 30%, #9b5de5, transparent), radial-gradient(closest-side at 75% 25%, #6a2fb0, transparent),
+  radial-gradient(closest-side at 60% 75%, #c08cf0, transparent), radial-gradient(closest-side at 20% 80%, #7b3fc4, transparent);
+  animation: fluir 18s ease-in-out infinite alternate; }
+body::after { inset: 0 0 -420px;
+  background-image: radial-gradient(circle at 60px 80px, #fff9 0 3px, transparent 4px), radial-gradient(circle at 70px 90px, transparent 25px, #fff6 27px, transparent 29px),
+  radial-gradient(circle at 260px 250px, transparent 12px, #fff5 14px, transparent 16px), radial-gradient(circle at 180px 360px, transparent 40px, #e6d4ff55 43px, transparent 45px);
+  background-size: 420px 420px; animation: subir 30s linear infinite; }
+@keyframes fluir { to { transform: translate(8%, 6%) rotate(14deg) scale(1.1); } }
+@keyframes subir { to { transform: translateY(-420px); } }
+
+header { background: #2a1248cc; backdrop-filter: blur(8px); }
+.hero { background: #ffffff1f; border: 1px solid #ffffff55; }
+.item { background: #f4ecfff2; color: #2d1b46; box-shadow: 0 14px 34px #1b0a3366; }
+.item form { order: 1; margin-top: auto; }
+.item p:last-of-type { order: 2; color: #5b2d91; font-size: 1.4rem; margin-top: .8rem; }
+main > form:not(.stack) { border-color: #ffffff44; }
+button { background: #7b3fc4; }
+button:hover { background: #2a1248; }
+:focus-visible { outline-color: #fff; }
+
+/* Productos en diferentes alturas */
+@media (min-width: 640px) {
+  .grid { align-items: start; padding-bottom: 2rem; }
+  .item:nth-child(3n+1) { transform: rotate(-2deg); }
+  .item:nth-child(3n+2) { margin-top: 4rem; transform: rotate(1.5deg); }
+  .item:nth-child(3n) { margin-top: 1.8rem; }
+}
+@media (prefers-reduced-motion: reduce) { body::before, body::after { animation: none; } }
+
+/* Purple cart sidebar */
+dialog#cart-side { background: #3b1d63; color: #fff; border-left-color: #c08cf0; }
+dialog#cart-side a { color: #e6d4ff; }
+dialog#cart-side button { background: #7b3fc4; color: #fff; border-color: #c08cf0; }
+dialog#cart-side { background: radial-gradient(circle at 80% 14%, transparent 30px, #ffffff66 32px, transparent 34px), radial-gradient(circle at 18% 62%, transparent 20px, #ffffff66 22px, transparent 24px), radial-gradient(circle at 72% 84%, transparent 44px, #ffffff55 46px, transparent 48px), radial-gradient(circle at 20% 20%, #9b5de5, transparent 60%), #3b1d63; }
+
+.hero img { border-radius: 50%; border: 4px solid #ffffff88; }
+</style>
+<link rel="icon" type="image/png" href="/favicon.png">
+<header><a class="brand" href="/">VIOLETA</a><a href="/cart">Cart</a><a href="/login">Log in</a><a href="/admin">Owner</a></header>
+<main>
+<div class="hero"><img src="/logo.png" alt="Violeta"><h1>Here to help</h1></div>
+
+<h2 id="contact">Contact</h2>
+<p>Questions about an order or a soap? Email <a href="mailto:violeta.soap@gmail.com">violeta.soap@gmail.com</a>. We reply as soon as we can.</p>
+
+<h2 id="privacy">Privacy policy</h2>
+<p>If you create an account, we store your email address and a scrambled (hashed) version of your password. We use a cookie to keep you logged in and remember your cart.</p>
+<p>Payments are handled by PayPal. We never see your card number. PayPal shares order details with us, which can include your name, email and shipping address, and we use them to fill your order.</p>
+<p>Our website and database are run by Render and Neon, and information may be stored outside your country, including in the United States. We do not sell your information. To see, correct or delete it, email <a href="mailto:violeta.soap@gmail.com">violeta.soap@gmail.com</a>.</p>
+
+<h2 id="terms">Terms of sale</h2>
+<p>Prices are in Canadian dollars. An order is confirmed once payment is completed. If we cannot fill it, we will refund you.</p>
+<p>We ship to Ontario. Delivery usually takes some time.</p>
+<p>Our soaps are for external use only. Check the ingredients for allergies, and stop using a soap if it irritates your skin.</p>
+
+<h2 id="refunds">Returns and refunds</h2>
+<p>If your order arrives damaged or wrong, email <a href="mailto:violeta.soap@gmail.com">violeta.soap@gmail.com</a> within [NUMBER] days with a photo, and we will replace it or refund you.</p>
+<p>For hygiene reasons, opened or used soap cannot be returned. Unopened soap can be returned within [NUMBER] days. The buyer pays return shipping unless the mistake was ours.</p>
+<p>Refunds go back to the original payment method.</p>
+</main>
+</html>
