@@ -20,7 +20,7 @@ const app = express();
 app.set('trust proxy', 1);
 app.use(express.static('public'), express.urlencoded({ extended: false }));
 app.use(session({ keys: [SESSION_SECRET], sameSite: 'lax', httpOnly: true, secure: BASE_URL.startsWith('https'), maxAge: 7 * 864e5 }));
-
+app.use(require('./sidebar')(db));
 const h = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const money = c => '$' + (c / 100).toFixed(2);
 const wrap = fn => (req, res, next) => fn(req, res).catch(next);
