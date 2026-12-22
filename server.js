@@ -142,4 +142,4 @@ db.query(`CREATE TABLE IF NOT EXISTS users(email text PRIMARY KEY, hash text NOT
 CREATE TABLE IF NOT EXISTS products(id serial PRIMARY KEY, name text NOT NULL, about text, cents int NOT NULL, image text, active boolean DEFAULT true);
 CREATE TABLE IF NOT EXISTS photos(product_id int PRIMARY KEY REFERENCES products(id), type text NOT NULL, data bytea NOT NULL)`)
   .then(() => app.listen(PORT, () => console.log('Violeta running on ' + PORT)));
-app.use((err, req, res, next) => { console.error(err); res.status(500).send('Something went wrong. Go back and try again.'); });
+app.use((err, req, res, next) => { console.error(err); res.status(500).type('text').send(req.session?.admin ? 'Problem: ' + err.message : 'Something went wrong. Go back and try again.'); });
