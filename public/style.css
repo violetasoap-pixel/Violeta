@@ -80,3 +80,9 @@ button:hover { background: #2a1248; }
   .item:nth-child(3n) { margin-top: 1.8rem; }
 }
 @media (prefers-reduced-motion: reduce) { body::before, body::after { animation: none; } }
+
+/* Purple cart sidebar */
+dialog#cart-side { background: #3b1d63; color: #fff; border-left-color: #c08cf0; }
+dialog#cart-side a { color: #e6d4ff; }
+dialog#cart-side button { background: #7b3fc4; color: #fff; border-color: #c08cf0; }
+dialog#cart-side { background: radial-gradient(circle at 80% 14%, transparent 30px, #ffffff66 32px, transparent 34px), radial-gradient(circle at 18% 62%, transparent 20px, #ffffff66 22px, transparent 24px), radial-gradient(circle at 72% 84%, transparent 44px, #ffffff55 46px, transparent 48px), radial-gradient(circle at 20% 20%, #9b5de5, transparent 60%), #3b1d63; }
