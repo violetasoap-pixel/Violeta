@@ -9,7 +9,7 @@ const assets = `<style>
 #cart-side .items{flex:1}
 #cart-side button{font:inherit;cursor:pointer;background:#fff;color:#2f3550;border:2px solid #c9b6e4;border-radius:999px;padding:.3rem 1rem}
 #cart-side nav{display:flex;flex-wrap:wrap;gap:1rem;border-top:2px solid #c9b6e4;padding-top:1rem}
-#cart-side a{color:#6a3f91}
+#cart-side nav a{flex:1;text-align:center;padding:.6rem 1rem;border-radius:999px;background:#7b3fc4;color:#fff;text-decoration:none}
 #cart-side::backdrop{background:rgb(0 0 0 / .4)}
 </style>
 <script>
@@ -23,8 +23,8 @@ function sidebar(items) {
   const total = items.reduce((t, p) => t + p.cents * p.qty, 0);
   return `<dialog id="cart-side" aria-label="Your cart">
 <form method="dialog"><button>Close</button></form><h2>Your cart</h2>
-<div class="items">${items.length ? `${rows}<h3>Total: ${money(total)}</h3><form method="post" action="/checkout"><button>Pay with PayPal or card</button></form>` : '<p>Your cart is empty.</p>'}</div>
-<nav><a href="/starter-pages.html#contact">Contact</a><a href="/starter-pages.html#privacy">Privacy</a><a href="/starter-pages.html#terms">Terms</a><a href="/starter-pages.html#refunds">Refunds</a></nav>
+<div class="items">${items.length ? `${rows}<h3>Total: ${money(total)}</h3><p>Ontario only.${+process.env.SHIPPING_CENTS > 0 ? ' Plus ' + money(+process.env.SHIPPING_CENTS) + ' shipping.' : ''}</p><form method="post" action="/checkout"><button>Pay with PayPal or card</button></form>` : '<p>Your cart is empty.</p>'}</div>
+<nav><a href="/starter-pages.html">Help &amp; policies</a></nav>
 </dialog>${assets}`;
 }
 
