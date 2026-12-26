@@ -33,6 +33,7 @@ async function paypal(path, body, method = 'POST') {
 const db = new Pool({ connectionString: DATABASE_URL });
 const app = express();
 app.set('trust proxy', 1);
+setInterval(() => fetch(BASE_URL + '/robots.txt').catch(() => {}), 10 * 60 * 1000);
 app.use(require('helmet')({ contentSecurityPolicy: false }));
 app.use(express.static('public'), express.urlencoded({ extended: false }));
 app.use(session({ keys: [SESSION_SECRET], sameSite: 'lax', httpOnly: true, secure: BASE_URL.startsWith('https'), maxAge: 7 * 864e5 }));
